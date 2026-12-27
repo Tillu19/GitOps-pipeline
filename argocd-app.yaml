@@ -1,21 +1,22 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  name: nginx-app
-  namespace: argocd
+  name: new-deploy
+  labels:
+    app: nginx
 spec:
-  project: default
-  source:
-    # Replace with your public GitHub repo URL
-    repoURL: https://github.com/<you>/<repo>.git
-    targetRevision: main
-    path: k8s
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: default
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: hanvitha/gitops-demo
+          ports:
+            - containerPort: 80
+
