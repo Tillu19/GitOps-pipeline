@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: hanvitha/gitops-demo:v3
+          image: hanvitha/gitops-demo:
           ports:
             - containerPort: 80
